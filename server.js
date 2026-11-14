@@ -1,0 +1,12 @@
+require("dotenv").config();
+const express=require("express"), session=require("express-session"), msal=require("@azure/msal-node");
+const app=express(), port=process.env.PORT||3000, redirectUri=process.env.REDIRECT_URI||"http://localhost:3000/redirect", scopes=["openid","profile","email","User.Read","Mail.Read"];
+if(!process.env.CLIENT_ID||!process.env.CLIENT_SECRET||!process.env.TENANT_ID) throw new Error("Set CLIENT_ID, CLIENT_SECRET and TENANT_ID in .env");
+const client=new msal.ConfidentialClientApplication({auth:{clientId:process.env.CLIENT_ID,authority:`https://login.microsoftonline.com/${process.env.TENANT_ID}`,clientSecret:process.env.CLIENT_SECRET}});
+app.use(session({secret:process.env.SESSION_SECRET||"change-before-deploy",resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production"}}));
+app.use(express.static("public"));
+app.get("/login",async(req,res)=>{try{res.redirect(await client.getAuthCodeUrl({scopes,redirectUri,state:"signin"}));}catch(e){console.error(e);res.status(500).send("Could not start Microsoft sign-in.");}});
+app.get("/redirect",async(req,res)=>{try{const r=await client.acquireTokenByCode({code:req.query.code,scopes,redirectUri});req.session.token=r.accessToken;req.session.user={name:r.account.name,email:r.account.username};res.redirect("/mail");}catch(e){console.error(e);res.status(500).send("Sign-in failed. Check app registration and redirect URI.");}});
+app.get("/mail",async(req,res)=>{if(!req.session.token)return res.redirect("/login");try{const r=await fetch("https://graph.microsoft.com/v1.0/me/messages?$top=10&$select=subject,from,receivedDateTime",{headers:{Authorization:`Bearer ${req.session.token}`}});if(!r.ok)return res.status(r.status).send("Microsoft Graph request failed. Check delegated consent.");const d=await r.json(),esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));res.send(`<h1>Mailbox</h1><p>Signed in as ${esc(req.session.user.name||req.session.user.email)}</p><ul>${(d.value||[]).map(m=>`<li><b>${esc(m.subject||"(No subject)")}</b> — ${esc(m.from?.emailAddress?.address)} — ${esc(m.receivedDateTime)}</li>`).join("")}</ul><a href="/logout">Sign out</a>`);}catch(e){console.error(e);res.status(500).send("Could not load mailbox.");}});
+app.get("/logout",(req,res)=>req.session.destroy(()=>res.redirect("/")));
+app.listen(port,()=>console.log(`Open http://localhost:${port}`));
