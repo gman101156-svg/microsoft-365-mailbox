@@ -2,8 +2,12 @@
   "name": "microsoft-365-mailbox-starter",
   "version": "1.0.0",
   "private": true,
+  "description": "Local Microsoft 365 sign-in + Graph mailbox reader starter",
   "scripts": {
     "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "@azure/msal-node": "^3.8.3",
