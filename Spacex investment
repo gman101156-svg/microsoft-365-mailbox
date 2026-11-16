@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Orbit Capital</title>
+  <meta name="description" content="Space investment opportunities and growth capital for next-generation aerospace ventures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="logo">NOVA ORBIT</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Book a Call</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="eyebrow">Strategic capital for the next era of space</p>
+          <h1>Investing in the future beyond Earth.</h1>
+          <p>
+            Nova Orbit Capital partners with founders building satellite infrastructure,
+            launch technology, and frontier-space ventures.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Invest With Us</a>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+          </div>
+          <ul class="hero-metrics">
+            <li><strong>$120M+</strong><span>Capital deployed</span></li>
+            <li><strong>18</strong><span>Portfolio companies</span></li>
+            <li><strong>7</strong><span>Global launch partners</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-header">
+            <span class="dot"></span>
+            <span>Portfolio Snapshot</span>
+          </div>
+          <div class="chart">
+            <div class="bar bar-one"></div>
+            <div class="bar bar-two"></div>
+            <div class="bar bar-three"></div>
+            <div class="bar bar-four"></div>
+            <div class="bar bar-five"></div>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span>Launch</span>
+              <strong>42%</strong>
+            </div>
+            <div>
+              <span>Satellite</span>
+              <strong>31%</strong>
+            </div>
+            <div>
+              <span>Research</span>
+              <strong>17%</strong>
+            </div>
+            <div>
+              <span>Data</span>
+              <strong>10%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2>Building long-term value in the space economy.</h2>
+        </div>
+        <div>
+          <p>
+            We support visionary teams transforming how humanity explores, connects,
+            and operates beyond Earth. From launch systems to space logistics and
+            data infrastructure, we focus on durable businesses with meaningful
+            technical and commercial leverage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus" class="section alt-bg">
+      <div class="container">
+        <p class="eyebrow">Investment focus</p>
+        <h2>Where we operate</h2>
+
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>Launch Infrastructure</h3>
+            <p>Backed capacity, propulsion, manufacturing, and mission-ready testing systems.</p>
+          </article>
+          <article class="info-card">
+            <h3>Satellite Networks</h3>
+            <p>Enabling resilient global communications, Earth observation, and navigation services.</p>
+          </article>
+          <article class="info-card">
+            <h3>Space Logistics</h3>
+            <p>Solutions for in-orbit servicing, transport, storage, and mission support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="section">
+      <div class="container">
+        <p class="eyebrow">Why Nova Orbit</p>
+        <h2>Strategic capital with domain expertise.</h2>
+
+        <div class="feature-list">
+          <div class="feature">
+            <span class="feature-number">01</span>
+            <div>
+              <h3>Deep sector insight</h3>
+              <p>We understand the technical, operational, and regulatory landscape.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-number">02</span>
+            <div>
+              <h3>Long-term partnership</h3>
+              <p>We work alongside founders to build resilient, scalable businesses.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-number">03</span>
+            <div>
+              <h3>Global network</h3>
+              <p>Access to operators, launch partners, and strategic advisors around the world.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section cta-section">
+      <div class="container contact-box">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s build the future of space together.</h2>
+        </div>
+
+        <form class="contact-form">
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Email address" />
+          <textarea placeholder="Tell us about your project or inquiry"></textarea>
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>© 2026 Nova Orbit Capital</div>
+      <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
